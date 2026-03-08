@@ -20,12 +20,12 @@ Do NOT start implementing. Just create the PRD.
 
 Ask only critical questions. Format with lettered options so users can respond with "1A, 2C, 3B":
 
-```
+\`\`\`
 1. What is the primary goal?
    A. Option one
    B. Option two
    C. Other: [please specify]
-```
+\`\`\`
 
 Focus on: Problem/Goal, Core Functionality, Scope/Boundaries, Success Criteria.
 
@@ -38,10 +38,10 @@ Brief description of the feature and the problem it solves.
 Specific, measurable objectives (bullet list).
 
 ### 3. User Stories
-Each story must be **small enough to complete in one Codex context window**.
+Each story must be **small enough to complete in one context window**.
 
 Format:
-```markdown
+\`\`\`markdown
 ### US-001: [Title]
 **Description:** As a [user], I want [feature] so that [benefit].
 
@@ -50,7 +50,7 @@ Format:
 - [ ] Another criterion
 - [ ] Typecheck/lint passes
 - [ ] **[UI stories only]** Verify in browser
-```
+\`\`\`
 
 Acceptance criteria must be verifiable, not vague. "Works correctly" is bad. "Button shows confirmation dialog before deleting" is good.
 
@@ -71,7 +71,7 @@ Remaining questions or areas needing clarification.
 
 ## Writing for Autonomous Agents
 
-The PRD reader is an AI agent (Codex) with fresh context each iteration:
+The PRD reader is an AI agent with fresh context each iteration:
 
 - Be explicit and unambiguous
 - Provide enough detail to understand purpose and core logic
@@ -82,8 +82,8 @@ The PRD reader is an AI agent (Codex) with fresh context each iteration:
 ## Output
 
 - **Format:** Markdown
-- **Location:** `tasks/`
-- **Filename:** `prd-[feature-name].md` (kebab-case)
+- **Location:** \`tasks/\`
+- **Filename:** \`prd-[feature-name].md\` (kebab-case)
 
 ## Checklist
 
@@ -92,4 +92,4 @@ The PRD reader is an AI agent (Codex) with fresh context each iteration:
 - [ ] User stories are small and specific (one context window each)
 - [ ] Functional requirements are numbered and unambiguous
 - [ ] Non-goals section defines clear boundaries
-- [ ] Saved to `tasks/prd-[feature-name].md`
+- [ ] Saved to \`tasks/prd-[feature-name].md\`

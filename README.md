@@ -91,11 +91,30 @@ Each iteration Ralph will:
 
 ## Installing Skills Globally
 
+**For Codex:**
+
 Copy skills to your Codex config for use across all projects:
 
 ```bash
 cp -r skills/prd ~/.codex/skills/
 cp -r skills/ralph ~/.codex/skills/
+```
+
+**For Gemini CLI:**
+
+Link skills to use them across projects:
+
+```bash
+# From within this repo
+gemini /skills link skills/prd --scope user
+gemini /skills link skills/ralph --scope user
+
+# Or link from any location
+gemini /skills link /path/to/ralph_codex/skills/prd --scope user
+gemini /skills link /path/to/ralph_codex/skills/ralph --scope user
+
+# Verify skills are loaded
+gemini /skills list
 ```
 
 ## Critical Concepts

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Ralph — Autonomous AI agent loop powered by Codex CLI
 # Runs codex exec in a loop until all PRD stories pass or max iterations reached.
-# Usage: ./scripts/ralph.sh [--tool codex|amp|claude] [max_iterations]
+# Usage: ./scripts/ralph.sh [--tool codex|amp|claude|gemini] [max_iterations]
 
 set -e
 
@@ -27,8 +27,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$TOOL" != "codex" && "$TOOL" != "amp" && "$TOOL" != "claude" ]]; then
-  echo "Error: Invalid tool '$TOOL'. Must be 'codex', 'amp', or 'claude'."
+if [[ "$TOOL" != "codex" && "$TOOL" != "amp" && "$TOOL" != "claude" && "$TOOL" != "gemini" ]]; then
+  echo "Error: Invalid tool '$TOOL'. Must be 'codex', 'amp', 'claude', or 'gemini'."
   exit 1
 fi
 
@@ -110,6 +110,11 @@ for i in $(seq 1 "$MAX_ITERATIONS"); do
       "$RALPH_PROMPT" 2>&1 | tee /dev/stderr) || true
   elif [[ "$TOOL" == "amp" ]]; then
     OUTPUT=$(cat "$SCRIPT_DIR/prompt.md" | amp --dangerously-allow-all 2>&1 | tee /dev/stderr) || true
+  elif [[ "$TOOL" == "gemini" ]]; then
+    OUTPUT=$(gemini-cli exec \
+      --auto-run-tools \
+      --cwd "$PROJECT_ROOT" \
+      "$RALPH_PROMPT" 2>&1 | tee /dev/stderr) || true
   else
     OUTPUT=$(claude --dangerously-skip-permissions --print < "$SCRIPT_DIR/CLAUDE.md" 2>&1 | tee /dev/stderr) || true
   fi

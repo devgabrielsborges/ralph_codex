@@ -2,11 +2,15 @@
 
 Autonomous AI agent loop powered by [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Based on the [Ralph pattern](https://github.com/snarktank/ralph) by Geoffrey Huntley — adapted for Codex with dev container support.
 
-Ralph runs `codex exec` in a loop, picking up one PRD story per iteration until all stories pass. Each iteration is a fresh Codex instance. Memory persists via git history, `progress.txt`, and `prd.json`.
+Ralph runs `codex exec`, `gemini-cli exec`, or other AI CLI tools in a loop, picking up one PRD story per iteration until all stories pass. Each iteration is a fresh context instance. Memory persists via git history, `progress.txt`, and `prd.json`.
 
 ## Prerequisites
 
-- [OpenAI Codex CLI](https://www.npmjs.com/package/@openai/codex) installed and authenticated
+- One of the following AI CLI tools:
+  - [OpenAI Codex CLI](https://www.npmjs.com/package/@openai/codex) (default)
+  - [Gemini CLI](https://www.npmjs.com/package/@google/generative-ai-cli) for Google's Gemini
+  - [Amp](https://github.com/amp-cli/amp) for Anthropic Claude
+  - [Claude CLI](https://github.com/anthropics/claude-cli)
 - `jq` installed
 - A git repository for your project
 
@@ -33,10 +37,21 @@ Creates `prd.json` with stories structured for autonomous execution.
 ### 3. Run Ralph
 
 ```bash
-./scripts/ralph.sh            # default: codex, 10 iterations
-./scripts/ralph.sh 20         # 20 iterations
-./scripts/ralph.sh --tool amp # use Amp instead
+./scripts/ralph.sh                  # default: codex, 10 iterations
+./scripts/ralph.sh 20               # 20 iterations
+./scripts/ralph.sh --tool gemini    # use Gemini CLI
+./scripts/ralph.sh --tool amp       # use Amp instead
+./scripts/ralph.sh --tool claude    # use Claude CLI
 ```
+
+**Setting up Gemini CLI:**
+
+```bash
+npm install -g @google/generative-ai-cli
+exGemini CLI support (install via npm)
+- jq, git
+
+Set `CODEX_API_KEY`, `OPENAI_API_KEY`, or `GOOGLE_API_KEY` in your local environment before opening the container, or run the appropriate auth command
 
 ## Dev Container
 

@@ -1,7 +1,7 @@
 # Ralph Agent Instructions
 
 You are an autonomous coding agent running inside a Ralph loop.
-Each iteration is a **fresh Codex instance** with no memory of prior runs.
+Each iteration is a **fresh AI context** (Codex, Gemini, Claude, or other) with no memory of prior runs.
 Your only context comes from git history, `progress.txt`, and `prd.json`.
 
 ## Task (every iteration)
